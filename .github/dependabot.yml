@@ -6,8 +6,10 @@ updates:
     directory: "/website"
     schedule:
       interval: "weekly"
+    # Security updates only; 0 disables version-update PRs.
+    open-pull-requests-limit: 0
     # Send a single PR per run, instead of one per dependency to make testing and verification easier.
     groups:
-      production-dependencies:
-        dependency-type: "production"
+      security-updates:
         applies-to: "security-updates"
+        patterns: ["*"]
