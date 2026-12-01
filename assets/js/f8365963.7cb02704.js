@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkstaticdocs_starter)?globalThis.webpackChunkstaticdocs_starter:globalThis.webpackChunkstaticdocs_starter=[]).push([[9149],{24177(t){t.exports=JSON.parse('{"metadata":{"permalink":"/scrut/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":0,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

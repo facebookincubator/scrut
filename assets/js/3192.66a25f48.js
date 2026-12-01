@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkstaticdocs_starter)?globalThis.webpackChunkstaticdocs_starter:globalThis.webpackChunkstaticdocs_starter=[]).push([[3192],{13192(s,t,a){a.d(t,{createArchitectureServices:()=>r.S});var r=a(84549);a(80184)}}]);

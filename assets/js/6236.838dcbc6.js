@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkstaticdocs_starter)?globalThis.webpackChunkstaticdocs_starter:globalThis.webpackChunkstaticdocs_starter=[]).push([[6236],{66236(s,a,t){t.d(a,{createCynefinServices:()=>r.t});var r=t(49760);t(80184)}}]);

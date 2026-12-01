@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkstaticdocs_starter)?globalThis.webpackChunkstaticdocs_starter:globalThis.webpackChunkstaticdocs_starter=[]).push([[4678],{24678(s,a,t){t.d(a,{createPieServices:()=>r.f});var r=t(48701);t(80184)}}]);
