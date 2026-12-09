@@ -22,6 +22,7 @@ use crate::parsers::markdown::DEFAULT_MARKDOWN_LANGUAGES;
 use crate::parsers::markdown::MarkdownIterator;
 use crate::parsers::markdown::MarkdownToken;
 use crate::parsers::markdown::NumberedLines;
+use crate::validation::ValidationBody;
 
 /// Update [`crate::testcase::TestCase`]s in an existing Markdown document
 pub struct MarkdownUpdateGenerator(Vec<String>);
@@ -85,18 +86,35 @@ impl UpdateGenerator for MarkdownUpdateGenerator {
                     } else {
                         format!(" {{{}}}", config_lines.join_newline().trim_start())
                     };
-                    let generated = outcomes[testcase_index]
-                        .generate_testcase()
-                        .with_context(|| format!("testcase number {}", testcase_index + 1))?;
-                    let backticks = "`".repeat(max_backtick_size(&generated) + 1);
-                    updated.push_str(&formatln!("{}{}{}", &backticks, &language, &config));
-                    let mut position = LineParserPosition::Start;
-                    let prefix_lines = code_lines
+                    let outcome = outcomes[testcase_index];
+                    let (kept_lines, generated) = match &outcome.testcase.body {
+                        // there are no output expectations to regenerate these bodies from
+                        ValidationBody::JsonSchema(_) | ValidationBody::Interactive(_) => {
+                            (&code_lines[..], String::new())
+                        }
+                        ValidationBody::Output(_) => {
+                            let mut position = LineParserPosition::Start;
+                            let prefix_size = code_lines
+                                .iter()
+                                .take_while(|(_, line)| {
+                                    position.parse_prefix_line(line, true).is_some()
+                                })
+                                .count();
+                            let generated = outcome.generate_testcase().with_context(|| {
+                                format!("testcase number {}", testcase_index + 1)
+                            })?;
+                            (&code_lines[..prefix_size], generated)
+                        }
+                    };
+                    let kept = comment_lines
                         .iter()
-                        .take_while(|(_, line)| position.parse_prefix_line(line, true).is_some());
-                    for (_, line) in comment_lines.iter().chain(prefix_lines) {
-                        updated.push_str(&line.assure_newline());
-                    }
+                        .chain(kept_lines)
+                        .map(|(_, line)| line.assure_newline())
+                        .collect::<String>();
+                    let backticks =
+                        "`".repeat(max_backtick_size(&kept).max(max_backtick_size(&generated)) + 1);
+                    updated.push_str(&formatln!("{}{}{}", &backticks, &language, &config));
+                    updated.push_str(&kept);
                     updated.push_str(&generated);
                     updated.push_str(&backticks.assure_newline());
                     testcase_index += 1;
