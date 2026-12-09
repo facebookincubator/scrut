@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.2] - 2026-12-09
+
+### Fixed
+
+- The 0.5.1 GitHub release has no binaries: the Linux builds failed for lack of a musl C compiler and cancelled the others. The release archive fixes listed under 0.5.1 ship with this release.
+- No Docker image was published for 0.5.0 and 0.5.1: the image build did not include the `scrutty` crate.
+- `scrut update` dropped `%` configuration lines, such as `% output_stream: stderr`, and the comments after them, so an updated testcase could fail on the next `scrut test` ([#62](https://github.com/facebookincubator/scrut/issues/62)). By [@ZainnQureshii] in [#87](https://github.com/facebookincubator/scrut/pull/87).
+- `scrut update` deleted the schema of `jsonschema` testcases and the directives of `interactive` testcases, even passing ones, and stopped at the first failing one without updating the remaining documents ([#63](https://github.com/facebookincubator/scrut/issues/63)). It now writes their bodies back unchanged.
+- When a testcase exited with an unexpected code, `scrut update` replaced its body with the raw stdout, ignoring `output_stream: stderr` and discarding glob and regex expectations that still matched ([#68](https://github.com/facebookincubator/scrut/issues/68)). It now keeps matching expectations and rewrites only the lines that differ, as it already did when only the output was wrong.
+- Interactive testcases timed out when the program asked for the cursor position, as inline ratatui TUIs do. Scrut now answers the query. By [@AndreasBackx] in [#88](https://github.com/facebookincubator/scrut/pull/88).
+
 ## [0.5.1] - 2026-11-04
 
 ### Fixed
@@ -140,6 +151,7 @@ No release notes. Not published to crates.io.
 
 No release notes.
 
+[0.5.2]: https://github.com/facebookincubator/scrut/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/facebookincubator/scrut/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/facebookincubator/scrut/compare/v0.4.3...v0.5.0
 [0.4.3]: https://github.com/facebookincubator/scrut/compare/v0.4.2...v0.4.3
@@ -150,6 +162,8 @@ No release notes.
 [0.2.3]: https://github.com/facebookincubator/scrut/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/facebookincubator/scrut/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/facebookincubator/scrut/releases/tag/v0.2.1
+[@AndreasBackx]: https://github.com/AndreasBackx
 [@bkudria]: https://github.com/bkudria
 [@cboone]: https://github.com/cboone
 [@roschaefer]: https://github.com/roschaefer
+[@ZainnQureshii]: https://github.com/ZainnQureshii
