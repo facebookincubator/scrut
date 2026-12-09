@@ -182,6 +182,7 @@ mod tests {
 
     use super::MarkdownTestCaseGenerator;
     use super::MarkdownUpdateGenerator;
+    use crate::config::OutputStreamControl;
     use crate::config::TestCaseConfig;
     use crate::config::TestCaseWait;
     use crate::diff::Diff;
@@ -343,7 +344,7 @@ mod tests {
                             title: "This is a test".to_string(),
                             shell_expression: "the command".to_string(),
                             body: ValidationBody::Output(OutputBody {
-                                expectations: vec![test_expectation!("equal", "same output")],
+                                expectations: vec![test_expectation!("same output")],
                             }),
                             exit_code: None,
                             line_number: 234,
@@ -412,7 +413,7 @@ mod tests {
                             title: "This is a test".to_string(),
                             shell_expression: "the command".to_string(),
                             body: ValidationBody::Output(OutputBody {
-                                expectations: vec![test_expectation!("equal", "same output")],
+                                expectations: vec![test_expectation!("same output")],
                             }),
                             exit_code: None,
                             line_number: 234,
@@ -421,6 +422,87 @@ mod tests {
                         result: Err(TestCaseError::InvalidExitCode {
                             actual: 20,
                             expected: 10,
+                        }),
+                        escaping: Escaper::default(),
+                        format: ParserType::Markdown,
+                    }],
+                },
+            ),
+            (
+                "changed_exit_code_keeps_matching_expectations",
+                UpdateGeneratorTest {
+                    original_document: &([
+                        "This is a test",
+                        "",
+                        "```scrut",
+                        "$ the command",
+                        "* (glob)",
+                        "old output",
+                        "[2]",
+                        "```",
+                    ]
+                    .join("\n")
+                        + "\n"),
+
+                    outcomes: vec![Outcome {
+                        location: None,
+                        output: ("1796036794\nnew output\n", "", Some(3)).into(),
+                        testcase: TestCase {
+                            title: "This is a test".to_string(),
+                            shell_expression: "the command".to_string(),
+                            body: ValidationBody::Output(OutputBody {
+                                expectations: vec![
+                                    test_expectation!("glob", "*"),
+                                    test_expectation!("old output"),
+                                ],
+                            }),
+                            exit_code: Some(2),
+                            line_number: 234,
+                            ..Default::default()
+                        },
+                        result: Err(TestCaseError::InvalidExitCode {
+                            actual: 3,
+                            expected: 2,
+                        }),
+                        escaping: Escaper::default(),
+                        format: ParserType::Markdown,
+                    }],
+                },
+            ),
+            (
+                "changed_exit_code_reads_selected_output_stream",
+                UpdateGeneratorTest {
+                    original_document: &([
+                        "This is a test",
+                        "",
+                        "```scrut {output_stream: stderr}",
+                        "$ the command",
+                        "to-stderr",
+                        "[2]",
+                        "```",
+                    ]
+                    .join("\n")
+                        + "\n"),
+
+                    outcomes: vec![Outcome {
+                        location: None,
+                        output: ("to-stdout\n", "to-stderr\n", Some(3)).into(),
+                        testcase: TestCase {
+                            title: "This is a test".to_string(),
+                            shell_expression: "the command".to_string(),
+                            body: ValidationBody::Output(OutputBody {
+                                expectations: vec![test_expectation!("to-stderr")],
+                            }),
+                            exit_code: Some(2),
+                            line_number: 234,
+                            config: TestCaseConfig {
+                                output_stream: Some(OutputStreamControl::Stderr),
+                                ..Default::default()
+                            },
+                        },
+                        result: Err(TestCaseError::InvalidExitCode {
+                            actual: 3,
+                            expected: 2,
                         }),
                         escaping: Escaper::default(),
                         format: ParserType::Markdown,

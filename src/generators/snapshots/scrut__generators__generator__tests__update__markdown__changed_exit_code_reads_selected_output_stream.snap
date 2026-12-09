@@ -1,0 +1,11 @@
+---
+source: src/generators/generator.rs
+expression: result
+---
+This is a test
+
+```scrut {output_stream: stderr}
+$ the command
+to-stderr
+[3]
+```

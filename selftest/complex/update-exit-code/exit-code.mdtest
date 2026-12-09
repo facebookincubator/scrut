@@ -1,0 +1,14 @@
+# Changed exit code
+
+```scrut {output_stream: stderr}
+$ echo to-stdout; echo to-stderr >&2; exit 3
+to-stderr
+[2]
+```
+
+```scrut
+$ date +%s; echo new; exit 3
+* (glob)
+old
+[2]
+```
