@@ -35,7 +35,7 @@ quick-xml = { version = "0.42.0", features = ["overlapped-lists", "serialize"] }
 rand = "0.10.3"
 regex = "1.13.2"
 scrutty = { version = "0.1.2", path = "scrutty" }
-serde = { version = "1.0.229", features = ["derive", "rc"] }
+serde = { version = "1.0.230", features = ["derive", "rc"] }
 serde_json = { version = "1.0.157", features = ["alloc", "float_roundtrip", "raw_value", "unbounded_depth"] }
 serde_yaml = "0.9.25"
 shell-escape = "0.1.5"
