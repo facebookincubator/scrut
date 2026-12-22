@@ -83,7 +83,7 @@ impl Renderer for JunitRenderer {
         let suites = to_suites(outcomes, self.base_directory.as_deref(), self.timestamp)?;
         let totals = Counts::of(suites.iter().flat_map(|suite| &suite.testcases));
 
-        let mut writer = Writer::new_with_indent(Vec::new(), b' ', 2);
+        let mut writer = Writer::new_with_indent(Vec::new(), ' ', 2);
         writer.write_event(Event::Decl(BytesDecl::new("1.0", Some("UTF-8"), None)))?;
         writer
             .create_element("testsuites")

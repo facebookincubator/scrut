@@ -31,7 +31,7 @@ globset = { version = "0.4.22", features = ["serde1"] }
 humantime = "2.4.0"
 indicatif = { version = "0.18.6", features = ["futures", "improved_unicode", "rayon", "tokio"] }
 jsonschema = "0.67.0"
-quick-xml = { version = "0.42.0", features = ["overlapped-lists", "serialize"] }
+quick-xml = { version = "0.43.0", features = ["overlapped-lists", "serialize"] }
 rand = "0.10.3"
 regex = "1.13.2"
 scrutty = { version = "0.1.2", path = "scrutty" }
