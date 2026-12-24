@@ -42,7 +42,7 @@ shell-escape = "0.1.5"
 strip-ansi-escapes = "0.2.1"
 subprocess = "1.2.3"
 tempfile = "3.27.0"
-thiserror = "2.0.21"
+thiserror = "2.0.24"
 tracing = { version = "0.1.45", features = ["attributes", "valuable"] }
 tracing-subscriber = { version = "0.3.24", features = ["chrono", "env-filter", "json", "local-time", "parking_lot", "registry"] }
 unicode_categories = "0.1.1"
